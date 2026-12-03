@@ -30,8 +30,6 @@ theorem deltaExp_sigma_polar (T : TimeScale) {t t₀ : ℝ} (ht : t ∈ T) (ht�
     T.deltaExp (fun _ ↦ polar (T.μ t) R ω) (T.σ t) t₀ =
       ((1 + T.μ t * R : ℝ) : ℂ) * exp ((ω * T.μ t : ℝ) * I) *
         T.deltaExp (fun _ ↦ polar (T.μ t) R ω) t t₀ := by
-  -- Proof plan: `rw [T.deltaExp_sigma hreg ht ht₀]`, beta-reduce, `Complex.real_smul`,
-  -- then `one_add_mul_polar hμ`.
-  sorry
+  rw [T.deltaExp_sigma hreg ht ht₀, Complex.real_smul, one_add_mul_polar hμ]
 
 end HilgerPolar
