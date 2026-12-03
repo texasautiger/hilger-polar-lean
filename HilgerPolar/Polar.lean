@@ -46,6 +46,12 @@ open Complex Set Metric ErgodicPlane
 
 namespace HilgerPolar
 
+/-- `R > -1/h` (with `h > 0`) is equivalent to `1 + h R > 0`; we use the forward direction. -/
+theorem one_add_mul_pos_of_gt {h R : ℝ} (hh : 0 < h) (hR : -h⁻¹ < R) : 0 < 1 + h * R := by
+  have := mul_lt_mul_of_pos_left hR hh
+  rw [mul_neg, mul_inv_cancel₀ hh.ne'] at this
+  linarith
+
 /-- The polar form (2.1): `z_p(R, ω) = -1/h + (R + 1/h) e^{i ω h}`. -/
 noncomputable def polar (h R ω : ℝ) : ℂ :=
   circleMap (-(h : ℂ)⁻¹) (R + h⁻¹) (ω * h)

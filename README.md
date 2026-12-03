@@ -16,6 +16,9 @@ reuses the Hilger real/imaginary parts from
 | `HilgerPolar/Inversion.lean` | (2.3)–(2.7) | Laplace inversion on `hℤ`, contour and real forms |
 | `HilgerPolar/ExamplePab.lean` | Example 2.1 | ROC boundary on `P_{a,b}` |
 
+**Status:** all 21 theorems are proved: 0 `sorry`s, standard axioms only
+(`propext`, `Classical.choice`, `Quot.sound`).
+
 ## Build
 
 ```bash

@@ -25,6 +25,10 @@ As above.
 \uses{def:hilgerRe}
 For $z \in \C_h$, $z = \operatorname{Re}_h(z) \oplus_h \mathring{\iota}\operatorname{Im}_h(z)$.
 \end{theorem}
+\begin{proof}
+\leanok
+Proved in AFTS-2026-001 (\texttt{ErgodicPlane.hilger\_decomp}).
+\end{proof}
 
 \chapter{The polar representation}
 
@@ -38,59 +42,94 @@ $z_p(R,\omega) = -\tfrac1h + \bigl(R + \tfrac1h\bigr) e^{i\omega h}$.
 \begin{lemma}
 \label{lem:polar_re_im}
 \lean{HilgerPolar.polar_re, HilgerPolar.polar_im}
+\leanok
 \uses{def:polar}
 $\operatorname{Re} z_p = -\tfrac1h + (R+\tfrac1h)\cos(\omega h)$ and
 $\operatorname{Im} z_p = (R+\tfrac1h)\sin(\omega h)$.
 \end{lemma}
+\begin{proof}
+\leanok
+Expand $e^{i\omega h} = \cos(\omega h) + i\sin(\omega h)$.
+\end{proof}
 
 \begin{lemma}
 \label{lem:one_add_mul_polar}
 \lean{HilgerPolar.one_add_mul_polar}
+\leanok
 \uses{def:polar}
 $1 + h z_p = (1 + hR)\, e^{i\omega h}$.
 \end{lemma}
+\begin{proof}
+\leanok
+Direct algebra: $1 + h(-\tfrac1h) = 0$ and $h(R+\tfrac1h) = 1 + hR$.
+\end{proof}
 
 \begin{lemma}
 \label{lem:polar_parts}
 \lean{HilgerPolar.polar_mem_hilgerPlane, HilgerPolar.hilgerRe_polar, HilgerPolar.hilgerIm_polar, HilgerPolar.polar_hilgerRe_hilgerIm}
+\leanok
 \uses{lem:one_add_mul_polar, def:hilgerRe}
 For $R > -1/h$: $z_p \in \C_h$, $\operatorname{Re}_h(z_p) = R$, and
 $\operatorname{Im}_h(z_p) = \omega$ for $\omega \in (-\pi/h, \pi/h]$. Conversely
 $z = z_p(\operatorname{Re}_h z, \operatorname{Im}_h z)$ for every $z \in \C_h$.
 \end{lemma}
+\begin{proof}
+\leanok
+By Lemma~\ref{lem:one_add_mul_polar}, $|1+hz_p| = 1+hR > 0$ and $\operatorname{Arg}(1+hz_p) = \omega h$ for $\omega h \in (-\pi,\pi]$. Conversely, $1+hz = |1+hz|\,e^{i\operatorname{Arg}(1+hz)}$.
+\end{proof}
 
 \begin{theorem}[The level sets of $\operatorname{Re}_h$, (2.1)]
 \label{thm:polar}
 \lean{HilgerPolar.hilgerRe_eq_iff, HilgerPolar.setOf_hilgerRe_eq}
+\leanok
 \uses{lem:polar_parts}
 For $R > -1/h$, $\Gamma = \{z \in \C_h : \operatorname{Re}_h(z) = R\}
 = \{ z_p(R,\omega) : -\pi/h < \omega \le \pi/h\}$, the circle of radius $R + 1/h$ about $-1/h$.
 \end{theorem}
+\begin{proof}
+\leanok
+Combine the four parts of Lemma~\ref{lem:polar_parts}; for the circle, $|1+hz| = h\,|z + 1/h|$.
+\end{proof}
 
 \begin{lemma}[Jacobian]
 \label{lem:jacobian}
 \lean{HilgerPolar.hasDerivAt_polar}
+\leanok
 \uses{def:polar}
 $\dfrac{dz_p}{d\omega} = i(1 + hR)\,e^{i\omega h}$.
 \end{lemma}
+\begin{proof}
+\leanok
+Chain rule applied to $\theta \mapsto -\tfrac1h + (R+\tfrac1h)e^{i\theta}$ at $\theta = \omega h$.
+\end{proof}
 
 \begin{theorem}[Shift identity, (2.2)]
 \label{thm:shift}
 \lean{HilgerPolar.deltaExp_sigma_polar}
+\leanok
 \uses{lem:one_add_mul_polar}
 Let $\T$ be a time scale, $t \in \T$ right-scattered, and $z = z_p(R,\omega)$ in polar form
 relative to $\mu(t)$, with $z$ regressive. Then
 $e_z(\sigma(t), t_0) = (1 + \mu(t)R)\, e^{i\omega\mu(t)}\, e_z(t,t_0)$.
 \end{theorem}
+\begin{proof}
+\leanok
+Theorem 2.36(iii) of Bohner--Peterson, $e_z(\sigma(t),t_0) = (1+\mu(t)z)e_z(t,t_0)$, then Lemma~\ref{lem:one_add_mul_polar}.
+\end{proof}
 
 \chapter{Inverting the Laplace transform on $h\mathbb{Z}$}
 
 \begin{lemma}
 \label{lem:hZ_exp}
 \lean{HilgerPolar.hIntegers_deltaExp_const_zpow, HilgerPolar.hIntegers_deltaExp_circleMinus_sigma}
+\leanok
 On $\T = h\mathbb{Z}$, $e_z(hn, hm) = (1+hz)^{n-m}$ and
 $e_{\ominus z}(\sigma(hk), 0) = (1+hz)^{-(k+1)}$.
 \end{lemma}
+\begin{proof}
+\leanok
+Induction on $n - m$ using $\sigma(hk) = h(k+1)$ and $\mu \equiv h$; then $e_{\ominus z} = 1/e_z$.
+\end{proof}
 
 \begin{definition}[Laplace transform, (1.1)]
 \label{def:laplace}
@@ -104,35 +143,55 @@ $|f(kh)| \le C(1+hc)^k$.
 \begin{lemma}[Kernel, (2.6)]
 \label{lem:kernel}
 \lean{HilgerPolar.circleIntegral_one_add_mul_zpow}
+\leanok
 For $R > -1/h$ and $m \in \mathbb{Z}$,
 $\oint_{\operatorname{Re}_h(z)=R} (1+hz)^m\,dz = 2\pi i/h$ if $m=-1$ and $0$ otherwise.
 (For $m \le -2$ the integrand has a pole inside the contour; the integral vanishes because the
 residue is zero, not by analyticity.)
 \end{lemma}
+\begin{proof}
+\leanok
+$(1+hz)^m = h^m (z + 1/h)^m$; the integral of $(z-w)^m$ around a circle centered at $w$ is $2\pi i$ for $m=-1$ and $0$ otherwise.
+\end{proof}
 
 \begin{lemma}[Contour to real integral]
 \label{lem:cov}
 \lean{HilgerPolar.circleIntegral_eq_integral_polar}
+\leanok
 \uses{lem:jacobian}
 $\oint_{\operatorname{Re}_h(z)=R} g(z)\,dz
 = \int_{-\pi/h}^{\pi/h} i(1+hR)e^{i\omega h}\, g(z_p(R,\omega))\,d\omega$, counterclockwise.
 \end{lemma}
+\begin{proof}
+\leanok
+Substitute $\theta = \omega h$ in the definition of the circle integral and use $2\pi$-periodicity to move $[0,2\pi]$ to $[-\pi,\pi]$.
+\end{proof}
 
 \begin{theorem}[Inversion as a contour integral, (2.3)]
 \label{thm:inv_contour}
 \lean{HilgerPolar.laplaceH_inversion_contour}
+\leanok
 \uses{def:laplace, lem:kernel}
 If $f$ has exponential order $c > -1/h$ and $R > c$, then
 $f(nh) = \frac{1}{2\pi i}\oint_{\operatorname{Re}_h(z)=R} e_z(nh,0)\,\mathcal{L}\{f\}(z)\,dz$.
 \end{theorem}
+\begin{proof}
+\leanok
+Rewrite with Lemma~\ref{lem:cov}; since $i(1+hR)e^{i\omega h} = i(1+hz_p)$, the integrand becomes $i\,(1+hz_p)^{n+1}\mathcal{L}\{f\}(z_p)$, and Theorem~\ref{thm:inv_polar}'s computation gives $2\pi i f(nh)$.
+\end{proof}
 
 \begin{theorem}[Inversion as a real integral, (2.7)]
 \label{thm:inv_polar}
 \lean{HilgerPolar.laplaceH_inversion_polar}
+\leanok
 \uses{thm:inv_contour, lem:cov, thm:shift}
 Under the same hypotheses,
 $f(nh) = \frac{1}{2\pi}\int_{-\pi/h}^{\pi/h} e_{z_p}(\sigma(nh),0)\,\mathcal{L}\{f\}(z_p)\,d\omega$.
 \end{theorem}
+\begin{proof}
+\leanok
+Termwise, $(1+hz_p)^{n+1}\cdot h(1+hz_p)^{-(k+1)}f(kh) = h f(kh)(1+hR)^{n-k}e^{i(n-k)h\omega}$, which is bounded by $hC(1+hR)^n r^k$ with $r = (1+hc)/(1+hR) < 1$. Dominated convergence lets us integrate termwise, and $\int_{-\pi/h}^{\pi/h} e^{ijh\omega}\,d\omega = (2\pi/h)\,[j=0]$. (This replaces the paper's Fubini/$\delta$-function step.)
+\end{proof}
 
 \chapter{Example 2.1: the time scale $\mathbb{P}_{a,b}$}
 
@@ -147,24 +206,39 @@ $(1+bx)^2 + (1+by)^2$; the computation that follows requires $(1+bx)^2 + (by)^2 
 \begin{theorem}[(2.9)]
 \label{thm:29}
 \lean{HilgerPolar.mem_rocBoundary_iff}
+\leanok
 \uses{def:roc, def:hilgerRe}
 On the boundary, $x = c - \frac1a \ln\frac{1+bR}{1+bc}$ where $R = \operatorname{Re}_b(z)$.
 \end{theorem}
+\begin{proof}
+\leanok
+$|1+bz| = 1 + b\operatorname{Re}_b(z)$; take square roots and logarithms of $e^{2a(c-x)}(1+bc)^2 = |1+bz|^2$.
+\end{proof}
 
 \begin{theorem}[Polar equation of the boundary]
 \label{thm:roc_polar}
 \lean{HilgerPolar.polar_mem_rocBoundary_iff}
+\leanok
 \uses{thm:29, thm:polar}
 $z_p(R,\omega)$ lies on the boundary iff
 $u\, e^{(a/b)\cos(b\omega)\,u} = (1+bc)e^{a(bc+1)/b}$ where $u = 1+bR$; equivalently
 $R = \bigl(b\sec(b\omega) W(\tfrac ab\cos(b\omega)(1+bc)e^{a(bc+1)/b}) - a\bigr)/(ab)$
 for the appropriate branch $W$ of the Lambert $W$ function.
 \end{theorem}
+\begin{proof}
+\leanok
+Substitute $x = -\tfrac1b + (R+\tfrac1b)\cos(b\omega)$ into (2.9) and exponentiate.
+\end{proof}
 
 \begin{theorem}[Disconnection]
 \label{thm:disconnect}
 \lean{HilgerPolar.real_mem_rocBoundary_of_gt, HilgerPolar.exists_real_mem_rocBoundary_lt_iff}
+\leanok
 \uses{thm:29}
 On $(-1/b,\infty)$ the only boundary point is $c$. A boundary point on $(-\infty,-1/b)$ exists
 iff $v e^v \le 1/e$ for $v = a(1+bc)/b$, i.e.\ iff $c \le (bW_0(1/e) - a)/(ab)$.
 \end{theorem}
+\begin{proof}
+\leanok
+For $x > -1/b$, (2.9) reads $x = c - \tfrac1a\ln\tfrac{1+bx}{1+bc}$, whose right side is decreasing in $x$. For $x < -1/b$ it is equivalent to $w e^{-w} = v e^{v}$ with $w = -\tfrac ab(1+bx) > 0$; the map $w \mapsto w e^{-w}$ has maximum $e^{-1}$ (from $w \le e^{w-1}$) and, by the intermediate value theorem, takes every value in $(0, e^{-1}]$ on $(0,1]$.
+\end{proof}

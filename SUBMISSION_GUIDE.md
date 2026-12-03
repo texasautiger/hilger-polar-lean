@@ -108,10 +108,10 @@ fill in `notes` with the formalization findings (listed below).
 | Paper | Formalized as | Status |
 | --- | --- | --- |
 | §1 Hilger Re/Im, decomposition | reused from AFTS-2026-001 | done upstream |
-| (2.1) polar form | general `h > 0` | to prove |
-| (2.2) shift identity | any time scale, right-scattered `t` | to prove |
-| (2.3)–(2.7) inversion | `T = hℤ` | to prove |
-| Example 2.1 | algebra of the ROC curve; results of [13] taken as given | to prove |
+| (2.1) polar form | general `h > 0` | proved |
+| (2.2) shift identity | any time scale, right-scattered `t` | proved |
+| (2.3)–(2.7) inversion | `T = hℤ` | proved |
+| Example 2.1 | algebra of the ROC curve; results of [13] taken as given | proved |
 | Fubini/δ-function argument for general discrete `T` | **not formalized** | see note 1 |
 
 ## Findings so far (for the `notes` field)

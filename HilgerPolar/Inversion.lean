@@ -51,11 +51,6 @@ namespace HilgerPolar
 
 variable {h : ℝ}
 
-private lemma one_add_mul_pos_of_gt (hh : 0 < h) {R : ℝ} (hR : -h⁻¹ < R) : 0 < 1 + h * R := by
-  have := mul_lt_mul_of_pos_left hR hh
-  rw [mul_neg, mul_inv_cancel₀ hh.ne'] at this
-  linarith
-
 private lemma isRegressive_hIntegers_const (hh : 0 < h) {z : ℂ} (hz : 1 + (h : ℂ) * z ≠ 0) :
     (hIntegers h hh).IsRegressive (fun _ ↦ z) := by
   rw [isRegressive_const_iff]
