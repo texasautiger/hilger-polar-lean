@@ -1,5 +1,5 @@
 # Draft entry for timescales-lean/TimeScales `papers.yml`.
-# Remaining TODO: commit (the full SHA of the commit to archive).
+# Ready to submit. The pinned commit is the last one that changed code or blueprint.
   - id: AFTS-2026-002            # TODO: confirm the next free id with the maintainers
     title: "A Polar Representation of the Hilger Complex Plane"
     authors:
@@ -11,7 +11,7 @@
     status: in-review
     paper_url: "https://campus.mst.edu/ijde/contents/v15n2p14.pdf"
     repo_url: "https://github.com/texasautiger/hilger-polar-lean"
-    commit: "TODO: full 40-character SHA of the commit to archive"
+    commit: "28c4e798119f097fc10525db10dd395d09c3f378"
     blueprint_url: "https://texasautiger.github.io/hilger-polar-lean/blueprint/"
     docs_url: "https://texasautiger.github.io/hilger-polar-lean/docs/"
     doi: "TBD"
