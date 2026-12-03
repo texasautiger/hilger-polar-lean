@@ -1,5 +1,5 @@
 # Draft entry for timescales-lean/TimeScales `papers.yml`.
-# Remaining TODOs: paper_url, commit (fill in after the final push).
+# Remaining TODO: commit (the full SHA of the commit to archive).
   - id: AFTS-2026-002            # TODO: confirm the next free id with the maintainers
     title: "A Polar Representation of the Hilger Complex Plane"
     authors:
@@ -9,7 +9,7 @@
     venue: "International Journal of Difference Equations, Vol. 15, No. 2, pp. 419–427"
     year: 2020
     status: in-review
-    paper_url: "TODO: stable URL for the published paper"
+    paper_url: "https://campus.mst.edu/ijde/contents/v15n2p14.pdf"
     repo_url: "https://github.com/texasautiger/hilger-polar-lean"
     commit: "TODO: full 40-character SHA of the commit to archive"
     blueprint_url: "https://texasautiger.github.io/hilger-polar-lean/blueprint/"

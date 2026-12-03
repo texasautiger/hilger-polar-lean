@@ -16,7 +16,7 @@ The gate (`scripts/verify_submission.py` in `timescales-lean/TimeScales`) checks
 ## Step 0: decisions (only you can make these)
 
 - [ ] GitHub account or organization that will own `hilger-polar-lean`.
-- [ ] Name(s) for the `Copyright` / `Authors:` headers (search for `YOUR NAME`).
+- [x] Name for the `Copyright` / `Authors:` headers: John M. Davis.
 - [ ] If you are not one of the paper's authors, tell Jackson, Davis, and Poulsen. The submission
       form asks you to confirm copyright and opt-in.
 - [ ] Scope (see "Scope" below). The proposed scope is the default.
