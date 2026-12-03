@@ -1,0 +1,25 @@
+name = "HilgerPolar"
+version = "0.1.0"
+keywords = ["math", "time-scales", "laplace-transform", "hilger-plane"]
+defaultTargets = ["HilgerPolar"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "TimeScales"
+git = "https://github.com/timescales-lean/TimeScales.git"
+rev = "main"
+
+# Hilger real/imaginary parts, ι̊, and the decomposition z = Re_h(z) ⊕_h ι̊ Im_h(z)
+# are already formalized in AFTS-2026-001; we reuse them rather than redefine them.
+[[require]]
+name = "ErgodicPlane"
+git = "https://github.com/drspoulsen/ergodic-plane-lean.git"
+rev = "19c3ba27f3382e5654f604ff5ff92f6f8ad330eb"
+
+[[lean_lib]]
+name = "HilgerPolar"

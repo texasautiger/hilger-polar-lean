@@ -1,0 +1,47 @@
+# Draft entry for timescales-lean/TimeScales `papers.yml`.
+# Fill in every TODO before opening the submission issue or PR.
+  - id: AFTS-2026-002            # TODO: confirm the next free id with the maintainers
+    title: "A Polar Representation of the Hilger Complex Plane"
+    authors:
+      - "Billy J. Jackson"
+      - "John M. Davis"
+      - "Dylan Poulsen"
+    venue: "International Journal of Difference Equations, Vol. 15, No. 2, pp. 419–427"
+    year: 2020
+    status: in-review
+    paper_url: "TODO: stable URL for the published paper"
+    repo_url: "https://github.com/texasautiger/hilger-polar-lean"
+    commit: "TODO: full 40-character SHA of the commit to archive"
+    blueprint_url: "https://texasautiger.github.io/hilger-polar-lean/blueprint/"
+    docs_url: "https://texasautiger.github.io/hilger-polar-lean/docs/"
+    doi: "TBD"
+    code_license: "Apache-2.0"
+    text_license: "CC-BY-4.0"
+    lean_version: "v4.36.0"
+    timescales_version: "0.1.0"
+    summary: >
+      Lean 4 formalization of the polar representation
+      $z = -1/\mu + (R + 1/\mu) e^{i\omega\mu}$ of the level sets $\operatorname{Re}_\mu(z) = R$
+      of Hilger's complex plane, the shift identity
+      $e_z(\sigma(t), t_0) = (1 + \mu R) e^{i\omega\mu} e_z(t, t_0)$, the contour and real-integral
+      inversion formulas (2.3) and (2.7) for the Laplace transform on $h\mathbb{Z}$, and the
+      algebraic analysis of the region of convergence on $\mathbb{P}_{a,b}$ (Example 2.1).
+    notes: >
+      TODO after the proofs are complete. Points to report: (1) the inversion theorem is
+      formalized on $h\mathbb{Z}$, the setting in which the paper's change of variables is
+      valid; (2) for $x > t$ the vanishing of $\oint e_z(t, \sigma(x))\,dz$ follows from a zero
+      residue (pole of order $\ge 2$ at $-1/\mu$ inside the contour), not from analyticity;
+      (3) with the factor $1/(2\pi i)$, (2.3) holds for the counterclockwise orientation;
+      (4) the ROC curve in Example 2.1 needs $(by)^2$ in place of $(1 + by)^2$; (5) results
+      from [13] (that this curve bounds the ROC, and the disconnection criterion) are taken
+      as given; Lambert W is replaced by its defining equation.
+    bibtex: |
+      @article{jackson2020polar,
+        author  = {Jackson, Billy J. and Davis, John M. and Poulsen, Dylan},
+        title   = {A Polar Representation of the {H}ilger Complex Plane},
+        journal = {International Journal of Difference Equations},
+        year    = {2020},
+        volume  = {15},
+        number  = {2},
+        pages   = {419--427}
+      }

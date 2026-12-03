@@ -1,0 +1,26 @@
+\documentclass{report}
+
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[showmore, dep_graph]{blueprint}
+
+\input{macros/common}
+\input{macros/web}
+
+\home{https://texasautiger.github.io/hilger-polar-lean}
+\github{https://github.com/texasautiger/hilger-polar-lean}
+\dochome{https://texasautiger.github.io/hilger-polar-lean/docs}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Polar Representation of the Hilger Complex Plane — Lean 4 Blueprint}
+\author{YOUR NAME}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}
